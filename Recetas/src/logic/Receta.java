@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
-public class Receta implements Serializable {
+public class Receta implements Serializable, Comparable<Receta>{
 
 	private static final long serialVersionUID = 1L;
 	private String nombre;
@@ -99,7 +99,15 @@ public class Receta implements Serializable {
 	public List<Cantidades> getIngredientes() {
 		return ingredientes;
 	}
-
+	
+	public List<Ingrediente> getIngrediente()
+     {
+         List<Ingrediente> i = new LinkedList<>();
+         for (Cantidades e : ingredientes)
+             i.add(e.getIngrediente());
+         return i;
+     }
+	
 	public Set<Utensilio> getUtensilios() {
 		return utensilios;
 	}
@@ -222,27 +230,31 @@ public class Receta implements Serializable {
 
 	// Métodos adicionales
 	public int ingredientesFaltantes() {
-		int disponibles = 0;
+		int faltantes = 0;
 		for (Cantidades c : ingredientes) {
-			if (c.getIngrediente().getDisponibilidad() == true) {
-				disponibles++;
+			if (c.getIngrediente().getDisponibilidad() == false) {
+				faltantes++;
 			}
 		}
-		return disponibles;
+		return faltantes;
 	}
 
 	public int utensiliosFaltantes() {
-		int disponibles = 0;
+		int faltantes = 0;
 		for (Utensilio u : utensilios) {
-			if (u.getDisponibilidad() == true) {
-				disponibles++;
+			if (u.getDisponibilidad() == false) {
+				faltantes++;
 			}
 		}
-		return disponibles;
+		return faltantes;
 	}
 
 	@Override
 	public String toString() {
 		return nombre + "  " + "Horas de preparación: " + " " + duracion + " " + "Dificultad: " + dificultad;
 	}
+	@Override
+    public int compareTo(Receta otra) {
+        return this.nombre.compareToIgnoreCase(otra.nombre);
+    }
 }
