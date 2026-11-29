@@ -42,8 +42,8 @@ public class Recetario implements Serializable {
 	// Atributos
 	private static final long serialVersionUID = 1L;
 	private static final String dataFileName = "datos.dat";
-	private Set<String> etiquetas;
 	private static Recetario instance;
+	private Set<String> etiquetas;
 	private List<Receta> recetas;
 	private Set<Ingrediente> alacena;
 	private Set<Utensilio> instrumentos;

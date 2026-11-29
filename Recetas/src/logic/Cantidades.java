@@ -32,7 +32,10 @@ public class Cantidades implements Serializable {
 
 	// Contructor.
 	public Cantidades(String cantidad, Ingrediente ingrediente) {
-		// DEBE VÁLIDAR QUE INGREDIENTE Y CANTIDAD NO SEAN NULOS.
+		if (cantidad == null || cantidad.trim().isEmpty() || ingrediente == null) {
+			throw new IllegalArgumentException("Error, la cantidad y el ingrediente son obligatorios y no pueden ser nulos.");
+
+		}
 		this.cantidad = cantidad;
 		this.ingrediente = ingrediente;
 	}
@@ -47,14 +50,16 @@ public class Cantidades implements Serializable {
 	}
 
 	// Setters
-	public void setCantidad(String cantidad) {
-		// CANTIDAD NO PUEDE SER NULL
-		this.cantidad = cantidad;
-	}
+    public void setCantidad(String cantidad) {
+        if (cantidad == null || cantidad.trim().isEmpty())
+            throw new IllegalArgumentException("Error, la cantidad no puede estar vacía.");
+        this.cantidad = cantidad.trim();
+    }
 
-	public void setIngrediente(Ingrediente ingrediente) {
-		// INGREDIENTE NO PUEDE SER NULL
-		this.ingrediente = ingrediente;
-	}
+    public void setIngrediente(Ingrediente ingrediente) {
+        if (ingrediente == null)
+            throw new IllegalArgumentException("Error, el ingrediente no puede ser nulo.");
+        this.ingrediente = ingrediente;
+    }
 
 }

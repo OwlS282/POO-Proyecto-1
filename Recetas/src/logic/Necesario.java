@@ -32,13 +32,17 @@ public abstract class Necesario implements Serializable, Comparable<Necesario> {
 
 	// Constructor
 	public Necesario(String nombre, boolean disponibilidad) {
-		// DEBE VERIFICAR QUE NOMBRE NO SEA VACÍO
+		if (nombre == null || nombre.trim().isEmpty()) {
+			throw new IllegalArgumentException("Error, el nombre no puede ser nulo ni estar vacío.");
+		}
 		this.nombre = nombre;
 		this.disponibilidad = disponibilidad;
 	}
 
 	public Necesario(String nombre) {
-		// DEBE VERIFICAR QUE NOMBRE NO SEA VACÍO
+		if (nombre == null || nombre.trim().isEmpty()) {
+			throw new IllegalArgumentException("Error, el nombre no puede ser nulo ni estar vacío.");
+		}
 		this.nombre = nombre;
 		disponibilidad = true;
 	}
@@ -54,7 +58,9 @@ public abstract class Necesario implements Serializable, Comparable<Necesario> {
 
 	// Setters
 	public void setNombre(String nombre) {
-		// DEBE VERIFICAR QUE NOMBRE NO SEA VACÍO
+		if (nombre == null || nombre.trim().isEmpty()) {
+			throw new IllegalArgumentException("Error, el nombre del elemento necesario no puede ser nulo ni estar vacío.");
+		}
 		this.nombre = nombre;
 	}
 
@@ -67,6 +73,9 @@ public abstract class Necesario implements Serializable, Comparable<Necesario> {
 
 	@Override
 	public int compareTo(Necesario otro) {
+		if (otro == null) {
+			throw new IllegalArgumentException("No se puede comparar un objeto Necesario con una referencia nula.");
+		}
 		return this.nombre.compareToIgnoreCase(otro.nombre);
 	}
 

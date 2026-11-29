@@ -44,18 +44,31 @@ public class Receta implements Serializable {
 
 	// Constructor.
 	public Receta(String nombre, Integer porciones, String descripcion, Double duracion, Dificultad dificultad) {
-		// NOMBRE, DESCRIPCIÓN, DIFICULTAD NO VACÍO
-		// DURACIÓN Y POCIONES PUEDEN SER NULL, PERO NO VALORES INVÁLIDOS
+		if (nombre == null || nombre.trim().isEmpty()) {
+			throw new IllegalArgumentException("Error, nombre de la receta no puede ser nulo ni estar vacío.");
+		}
+		if (descripcion == null || descripcion.trim().isEmpty()) {
+			throw new IllegalArgumentException("Error, descripción de la receta no puede ser nula ni estar vacía.");
+		}
+		if (dificultad == null) {
+			throw new IllegalArgumentException("Error, dificultad de la receta no puede ser nula.");
+		}
+		if (porciones != null && porciones <= 0) {
+			throw new IllegalArgumentException("Error, número de porciones debe ser un valor positivo mayor a cero.");
+		}
+		if (duracion != null && duracion <= 0.0) {
+			throw new IllegalArgumentException("Error, duración de la receta debe ser un valor positivo mayor a cero.");
+		}
 
 		this.nombre = nombre;
 		this.porciones = porciones;
 		this.descripcion = descripcion;
+		this.duracion = duracion;
+		this.dificultad = dificultad;
 		etiquetas = new LinkedList<>();
 		fotos = new LinkedList<>();
-		this.duracion = duracion;
 		ingredientes = new LinkedList<>();
 		utensilios = new TreeSet<>();
-		this.dificultad = dificultad;
 	}
 
 	// Getters
@@ -97,14 +110,23 @@ public class Receta implements Serializable {
 
 	// Setters
 	public void setNombre(String nombre) {
+		if (nombre == null || nombre.trim().isEmpty()) {
+			throw new IllegalArgumentException("Error, nombre de la receta no puede ser nulo ni estar vacío.");
+		}
 		this.nombre = nombre;
 	}
 
 	public void setPorciones(Integer porciones) {
+		if (porciones != null && porciones <= 0) {
+			throw new IllegalArgumentException("Error, número de porciones debe ser un valor positivo mayor a cero.");
+		}
 		this.porciones = porciones;
 	}
 
 	public void setDescripcion(String descripcion) {
+		if (descripcion == null || descripcion.trim().isEmpty()) {
+			throw new IllegalArgumentException("Error, descripción de la receta no puede ser nula ni estar vacía.");
+		}
 		this.descripcion = descripcion;
 	}
 
@@ -117,6 +139,9 @@ public class Receta implements Serializable {
 	}
 
 	public void setDuracion(Double duracion) {
+		if (duracion != null && duracion <= 0.0) {
+			throw new IllegalArgumentException("Error, duración de la receta debe ser un valor positivo mayor a cero.");
+		}
 		this.duracion = duracion;
 	}
 
@@ -129,12 +154,20 @@ public class Receta implements Serializable {
 	}
 
 	public void setDificultad(Dificultad dificultad) {
+		if (dificultad == null) {
+			throw new IllegalArgumentException("Error, dificultad de la receta no puede ser nula.");
+		}
 		this.dificultad = dificultad;
 	}
 
 	// Métodos relacionados con Etiqueta
 	public void agregarEtiqueta(String etiqueta) {
-		// NO VACIA Y NO REPETIDA
+		if (etiqueta == null || etiqueta.trim().isEmpty()) {
+			throw new IllegalArgumentException("Error, etiqueta no puede ser nula ni estar vacía.");
+		}
+		if (etiquetas.contains(etiqueta)) {
+			throw new IllegalArgumentException("Error, etiqueta '" + etiqueta + "' ya existe en la receta.");
+		}
 		etiquetas.add(etiqueta);
 	}
 
@@ -144,9 +177,13 @@ public class Receta implements Serializable {
 
 	// Métodos relacionados con Ingredientes
 	public void agregarIngrediente(Ingrediente ingrediente, String cantidad) {
-		// NO VACIA Y NO REPETIDA
-		Cantidades c = new Cantidades(cantidad, ingrediente);
-		ingredientes.add(c);
+		Cantidades newCantidad = new Cantidades(cantidad, ingrediente);
+		for (Cantidades c : ingredientes) {
+			if (c.getIngrediente().equals(ingrediente)) {
+				throw new IllegalArgumentException("Error, ingrediente '" + ingrediente.getNombre() + "' ya está registrado en la receta.");
+			}
+		}
+		ingredientes.add(newCantidad);
 	}
 
 	public void borrarIngrediente(Cantidades ingrediente) {
@@ -155,7 +192,12 @@ public class Receta implements Serializable {
 
 	// Métodos relacionados con Utensilios
 	public void agregarUtensilio(Utensilio utensilio) {
-		// NO VACIA Y NO REPETIDA
+		if (utensilio == null) {
+			throw new IllegalArgumentException("Error, utensilio no puede ser nulo.");
+		}
+		if (utensilios.contains(utensilio)) {
+			throw new IllegalArgumentException("Error, utensilio '" + utensilio.getNombre() + "' ya existe en la receta.");
+		}
 		utensilios.add(utensilio);
 	}
 
@@ -165,7 +207,12 @@ public class Receta implements Serializable {
 
 	// Métodos relacionados con Fotos
 	public void agregarFoto(String foto) {
-		// NO VACIA Y NO REPETIDA
+		if (foto == null || foto.trim().isEmpty()) {
+			throw new IllegalArgumentException("Error, ruta de la foto no puede ser nula ni estar vacía.");
+		}
+		if (fotos.contains(foto)) {
+			throw new IllegalArgumentException("Error, foto especificada ya ha sido agregada a la receta.");
+		}
 		fotos.add(foto);
 	}
 
