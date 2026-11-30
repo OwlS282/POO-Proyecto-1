@@ -85,7 +85,7 @@ public class HomePane extends BasePanel {
         });
 
         this.recipesButton.addActionListener(e -> {
-
+            Interfaz.getInstance().showPanel("RECETAS");
         });
 
         this.utensilsButton.addActionListener(e -> {

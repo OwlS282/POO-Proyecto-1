@@ -11,6 +11,7 @@ public class Interfaz {
     private HomePane homePanel;
     private UtensilsPane utensilsPanel;
     private IngredientsPane ingredientsPanel;
+    private RecetasPane recetasPanel;
 
     private Interfaz(){
         this.cardLayout = new CardLayout();
@@ -24,6 +25,9 @@ public class Interfaz {
 
         this.ingredientsPanel = new IngredientsPane(new BorderLayout());
         mainWindowPanel.add(ingredientsPanel.getRoot(), "INGREDIENTS");
+
+        this.recetasPanel = new RecetasPane(new BorderLayout());
+        mainWindowPanel.add(recetasPanel.getRoot(), "RECETAS");
     }
 
     public static Interfaz getInstance(){
@@ -45,6 +49,9 @@ public class Interfaz {
                 break;
             case "INGREDIENTS":
                 ingredientsPanel.onDisplay();
+                break;
+            case "RECETAS":
+                recetasPanel.onDisplay();
                 break;
         }
     }

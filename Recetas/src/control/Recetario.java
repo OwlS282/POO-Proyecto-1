@@ -183,8 +183,17 @@ public class Recetario implements Serializable {
 	}
 
 	// Métodos relacionados con Recetas
-	public List<Receta> verRecetas() {
+	public List<Receta> getRecetas() {
 		return recetas;
+	}
+	public Receta getReceta(String nombre) throws Exception {
+		for (Receta r : this.recetas){
+			if (r.getNombre().equals(nombre)){
+				return r;
+			}
+		}
+
+		throw new Exception("Ninguna receta registrada contiene el nombre: " + nombre);
 	}
 
 	public void verReceta() {
