@@ -10,6 +10,7 @@ public class Interfaz {
 
     private HomePane homePanel;
     private UtensilsPane utensilsPanel;
+    private IngredientsPane ingredientsPanel;
 
     private Interfaz(){
         this.cardLayout = new CardLayout();
@@ -20,6 +21,9 @@ public class Interfaz {
 
         this.utensilsPanel = new UtensilsPane(new BorderLayout());
         mainWindowPanel.add(utensilsPanel.getRoot(), "UTENSILS");
+
+        this.ingredientsPanel = new IngredientsPane(new BorderLayout());
+        mainWindowPanel.add(ingredientsPanel.getRoot(), "INGREDIENTS");
     }
 
     public static Interfaz getInstance(){

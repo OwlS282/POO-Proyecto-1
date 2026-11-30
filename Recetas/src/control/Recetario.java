@@ -128,8 +128,17 @@ public class Recetario implements Serializable {
 	}
 
 	// Métodos relacionados con Ingredientes
-	public Set<Ingrediente> verAlacena() {
+	public Set<Ingrediente> getIngredientes() {
 		return alacena;
+	}
+	public Ingrediente getIngrediente(String nombre) throws Exception{
+		for (Ingrediente i : this.alacena){
+			if (i.getNombre().equals(nombre)){
+				return i;
+			}
+		}
+
+		throw new Exception ("Ningun ingrediente registrado contiene el nombre: " + nombre);
 	}
 
 	public void agregarIngrediente(String nombre, Boolean disponibilidad) {
@@ -148,8 +157,15 @@ public class Recetario implements Serializable {
 	}
 
 	// Métodos relacionados con Utensilios
-	public Set<Utensilio> verInstrumento() {
-		return instrumentos;
+	public Set<Utensilio> getUtensilios() { return instrumentos; }
+	public Utensilio getUtensilio(String nombre) throws Exception{
+		for (Utensilio u : this.instrumentos){
+			if (u.getNombre().equals(nombre)){
+				return u;
+			}
+		}
+
+		throw new Exception("Ningun utensilio registrado contiene el nombre: " + nombre);
 	}
 
 	public void agregarInstrumento(String nombre, Boolean disponibilidad) {

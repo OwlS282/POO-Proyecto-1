@@ -50,6 +50,12 @@ public abstract class BasePanel {
         return button;
     }
 
+    protected void showBasicError(Exception exc){
+        JOptionPane.showMessageDialog(this.root, exc.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    }
+    protected Window getParent(){
+        return SwingUtilities.getWindowAncestor(this.root);
+    }
     public JPanel getRoot(){
         return this.root;
     }

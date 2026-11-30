@@ -1,8 +1,12 @@
 package ui;
 
+import control.Recetario;
+import logic.Utensilio;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.util.Set;
 
 public class UtensilsPane extends BasePanel {
     private JButton addUtensilButton;
@@ -28,30 +32,88 @@ public class UtensilsPane extends BasePanel {
         sideBarPanel.add(this.addUtensilButton);
 
         this.removeUtensilButton = this.MakeButtonWithIcon("trash-icon.png");
+        this.removeUtensilButton.setEnabled(false);
         sideBarPanel.add(this.removeUtensilButton);
 
         this.editUtensilButton = this.MakeButtonWithIcon("pencil-icon.png");
+        this.editUtensilButton.setEnabled(false);
         sideBarPanel.add(this.editUtensilButton);
         this.root.add(sideBarPanel, BorderLayout.WEST);
 
         this.utensilsTableModel = new NecesariosTableModel("Utensilios");
         this.utensilsTable = new JTable(this.utensilsTableModel);
         this.utensilsTable.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+        this.utensilsTable.getSelectionModel().addListSelectionListener(e ->{
+            if (e.getValueIsAdjusting()) {
+                return;
+            }
+
+            boolean utensilSelected = this.utensilsTable.getSelectedRow() != -1;
+            this.removeUtensilButton.setEnabled(utensilSelected);
+            this.editUtensilButton.setEnabled(utensilSelected);
+        });
         this.utensilsScrollPane = new JScrollPane(this.utensilsTable);
         this.root.add(this.utensilsScrollPane, BorderLayout.CENTER);
+
+        this.ConnectButtonsActionEvents();
+    }
+
+    private void onDisplay(){
+        this.refreshUtensilsTable();
+    }
+
+    private Utensilio getSelectedUtensilio() throws Exception {
+        int selectedRow = utensilsTable.getSelectedRow();
+        if (selectedRow == -1){ return null; }
+
+        String nombre = String.valueOf(this.utensilsTableModel.getValueAt(selectedRow, 0));
+        return Recetario.getInstance().getUtensilio(nombre);
+    }
+
+    private void refreshUtensilsTable(){
+        this.utensilsTableModel.setRowCount(0);
+        Set<Utensilio> utensilios = Recetario.getInstance().getUtensilios();
+
+        for (Utensilio u : utensilios){
+            Object[] row = new Object[] {u.getNombre(), u.getDisponibilidad()};
+            this.utensilsTableModel.addRow(row);
+        }
     }
 
     private void ConnectButtonsActionEvents(){
         this.addUtensilButton.addActionListener(e -> {
-
+            System.out.println("Click!");
+            try{
+                ContentDialog dialog = new AgregarUtensilioDialog(this.getParent());
+                dialog.setVisible(true);
+                this.onDisplay();
+            }
+            catch (Exception exc){
+                this.showBasicError(exc);
+            }
         });
 
         this.removeUtensilButton.addActionListener(e -> {
-
+            try{
+                Utensilio u = this.getSelectedUtensilio();
+                Recetario.getInstance().eliminarInstrumento(u);
+                this.onDisplay();
+            }
+            catch (Exception exc){
+                showBasicError(exc);
+            }
         });
 
         this.editUtensilButton.addActionListener(e -> {
-
+            try{
+                Utensilio u = this.getSelectedUtensilio();
+                ContentDialog dialog = new EditarUtensilioDialog(this.getParent(), u);
+                dialog.setVisible(true);
+                this.onDisplay();
+            }
+            catch (Exception exc){
+                this.showBasicError(exc);
+            }
         });
     }
 }

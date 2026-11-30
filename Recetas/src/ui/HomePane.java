@@ -93,7 +93,7 @@ public class HomePane extends BasePanel {
         });
 
         this.inventoryButton.addActionListener(e ->{
-
+            Interfaz.getInstance().showPanel("INGREDIENTS");
         });
     }
 }
