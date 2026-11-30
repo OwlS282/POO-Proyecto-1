@@ -96,4 +96,9 @@ public class HomePane extends BasePanel {
             Interfaz.getInstance().showPanel("INGREDIENTS");
         });
     }
+
+    @Override
+    public void onDisplay(){
+
+    }
 }

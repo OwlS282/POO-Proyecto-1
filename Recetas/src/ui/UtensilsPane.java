@@ -1,12 +1,15 @@
 package ui;
 
 import control.Recetario;
+import logic.Ingrediente;
 import logic.Utensilio;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public class UtensilsPane extends BasePanel {
     private JButton addUtensilButton;
@@ -58,7 +61,8 @@ public class UtensilsPane extends BasePanel {
         this.ConnectButtonsActionEvents();
     }
 
-    private void onDisplay(){
+    @Override
+    public void onDisplay(){
         this.refreshUtensilsTable();
     }
 
@@ -72,7 +76,8 @@ public class UtensilsPane extends BasePanel {
 
     private void refreshUtensilsTable(){
         this.utensilsTableModel.setRowCount(0);
-        Set<Utensilio> utensilios = Recetario.getInstance().getUtensilios();
+        List<Utensilio> utensilios = new ArrayList<Utensilio>(Recetario.getInstance().getUtensilios());
+        utensilios.sort(Comparator.comparing(Utensilio::getNombre, String.CASE_INSENSITIVE_ORDER));
 
         for (Utensilio u : utensilios){
             Object[] row = new Object[] {u.getNombre(), u.getDisponibilidad()};

@@ -39,5 +39,13 @@ public class Interfaz {
 
     public void showPanel(String panelName){
         cardLayout.show(mainWindowPanel, panelName);
+        switch (panelName){
+            case "UTENSILS":
+                utensilsPanel.onDisplay();
+                break;
+            case "INGREDIENTS":
+                ingredientsPanel.onDisplay();
+                break;
+        }
     }
 }

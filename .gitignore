@@ -98,4 +98,7 @@ Thumbs.db
 .env
 .classpath.local
 *.db
+
+# Quitar si consideran necesario mantener los datos
 *.sqlite
+*.dat

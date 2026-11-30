@@ -10,6 +10,7 @@ public abstract class BasePanel {
     protected final int imgDimensions = 50;
     protected JPanel root;
     protected abstract void init();
+    public abstract void onDisplay();
 
     public BasePanel(LayoutManager rootLayout){
         this.root = new JPanel();

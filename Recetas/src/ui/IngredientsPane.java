@@ -6,7 +6,9 @@ import logic.Ingrediente;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public class IngredientsPane extends BasePanel {
     private JButton addIngredientButton;
@@ -65,7 +67,8 @@ public class IngredientsPane extends BasePanel {
         this.ConnectButtonsActionEvents();
     }
 
-    private void onDisplay() {
+    @Override
+    public void onDisplay() {
         this.refreshIngredientsTable();
     }
 
@@ -86,8 +89,8 @@ public class IngredientsPane extends BasePanel {
     private void refreshIngredientsTable() {
         this.ingredientsTableModel.setRowCount(0);
 
-        Set<Ingrediente> ingredientes =
-                Recetario.getInstance().getIngredientes();
+        List<Ingrediente> ingredientes = new ArrayList<Ingrediente>(Recetario.getInstance().getIngredientes());
+        ingredientes.sort(Comparator.comparing(Ingrediente::getNombre, String.CASE_INSENSITIVE_ORDER));
 
         for (Ingrediente i : ingredientes) {
             Object[] row = new Object[] {
