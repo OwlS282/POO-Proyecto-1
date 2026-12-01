@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
-public class Receta implements Serializable, Comparable<Receta>{
+public class Receta implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private String nombre;
@@ -56,8 +56,8 @@ public class Receta implements Serializable, Comparable<Receta>{
 		if (porciones != null && porciones <= 0) {
 			throw new IllegalArgumentException("Error, número de porciones debe ser un valor positivo mayor a cero.");
 		}
-		if (duracion != null && duracion <= 0.0) {
-			throw new IllegalArgumentException("Error, duración de la receta debe ser un valor positivo mayor a cero.");
+		if (duracion != null && (!Double.isFinite(duracion) || duracion <= 0.0)) {
+			throw new IllegalArgumentException("Error, duración de la receta debe ser un número finito mayor a cero.");
 		}
 
 		this.nombre = nombre;
@@ -99,15 +99,7 @@ public class Receta implements Serializable, Comparable<Receta>{
 	public List<Cantidades> getIngredientes() {
 		return ingredientes;
 	}
-	
-	public List<Ingrediente> getIngrediente()
-     {
-         List<Ingrediente> i = new LinkedList<>();
-         for (Cantidades e : ingredientes)
-             i.add(e.getIngrediente());
-         return i;
-     }
-	
+
 	public Set<Utensilio> getUtensilios() {
 		return utensilios;
 	}
@@ -147,8 +139,8 @@ public class Receta implements Serializable, Comparable<Receta>{
 	}
 
 	public void setDuracion(Double duracion) {
-		if (duracion != null && duracion <= 0.0) {
-			throw new IllegalArgumentException("Error, duración de la receta debe ser un valor positivo mayor a cero.");
+		if (duracion != null && (!Double.isFinite(duracion) || duracion <= 0.0)) {
+			throw new IllegalArgumentException("Error, duración de la receta debe ser un número finito mayor a cero.");
 		}
 		this.duracion = duracion;
 	}
@@ -232,7 +224,7 @@ public class Receta implements Serializable, Comparable<Receta>{
 	public int ingredientesFaltantes() {
 		int faltantes = 0;
 		for (Cantidades c : ingredientes) {
-			if (c.getIngrediente().getDisponibilidad() == false) {
+			if (!c.getIngrediente().getDisponibilidad()) {
 				faltantes++;
 			}
 		}
@@ -242,7 +234,7 @@ public class Receta implements Serializable, Comparable<Receta>{
 	public int utensiliosFaltantes() {
 		int faltantes = 0;
 		for (Utensilio u : utensilios) {
-			if (u.getDisponibilidad() == false) {
+			if (!u.getDisponibilidad()) {
 				faltantes++;
 			}
 		}
@@ -253,8 +245,4 @@ public class Receta implements Serializable, Comparable<Receta>{
 	public String toString() {
 		return nombre + "  " + "Horas de preparación: " + " " + duracion + " " + "Dificultad: " + dificultad;
 	}
-	@Override
-    public int compareTo(Receta otra) {
-        return this.nombre.compareToIgnoreCase(otra.nombre);
-    }
 }
